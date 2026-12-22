@@ -1,7 +1,7 @@
 import chalkTemplate from 'chalk-template';
 import elegantSpinner from 'elegant-spinner';
 import figures from 'figures';
-import { Terminal } from 'stdout-update/lib/Terminal';
+import { Terminal } from 'stdout-update';
 
 import { ProgressBar } from './ProgressBar.js';
 import { Task, TaskStatus } from './Task.js';
@@ -68,9 +68,9 @@ export type ThemeOptions = {
 export class Theme {
   static INDENT = '  ';
 
-  readonly #badges: Map<IndicationType, string> = new Map();
-  readonly #colors: Map<IndicationType, string> = new Map();
-  readonly #symbols: Map<IndicationType, string> = new Map();
+  readonly #badges = new Map<IndicationType, string>();
+  readonly #colors = new Map<IndicationType, string>();
+  readonly #symbols = new Map<IndicationType, string>();
 
   constructor(options?: ThemeOptions) {
     if (options) {

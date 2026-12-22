@@ -1,0 +1,28 @@
+{
+  "compilerOptions": {
+    "target": "es2024",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "rootDir": "./src",
+    "outDir": "dist",
+    "types": ["node"],
+    "newLine": "lf",
+    "allowUnreachableCode": false,
+    "allowJs": true,
+    "declaration": true,
+    "incremental": false,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitReturns": true,
+    "noUncheckedIndexedAccess": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "preserveConstEnums": true,
+    "removeComments": true,
+    "resolveJsonModule": true,
+    "strict": true,
+    "verbatimModuleSyntax": true
+  },
+  "exclude": ["node_modules", "bin", "eslint.config.*", "vitest.config.*"],
+  "include": ["src/cli/**/*"],
+  "files": ["src/index.ts"]
+}

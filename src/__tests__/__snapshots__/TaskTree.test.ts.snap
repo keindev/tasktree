@@ -1,9 +1,9 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`TaskTree Manage tasks Skip 1`] = `
+exports[`TaskTree > Manage tasks > Skip 1`] = `
 "  >> task [skip]
   ─ ! warning
   ─ i message"
 `;
 
-exports[`TaskTree Static Add 1`] = `"  + task"`;
+exports[`TaskTree > Static > Add 1`] = `"  + task"`;

@@ -43,7 +43,7 @@ export interface IProgressBarOptions {
   gradient?: boolean;
   /** Incomplete character */
   incompleteChar?: string;
-  /** Total number of ticks to complete */
+  /** Total number of ticks to complete. Set to `0` while the total is unknown */
   total?: number;
   /** The displayed width of the progress bar defaulting to total */
   width?: number;
@@ -87,8 +87,6 @@ export class ProgressBar implements Required<Omit<IProgressBarOptions, 'current'
    * @default `:bar :rate/bps :percent :eta/s`
    */
   readonly template: string;
-  /** Total number of ticks to complete */
-  readonly total = Progress.End;
   /** The displayed width of the progress bar defaulting to total */
   readonly width: number = 20;
 
@@ -97,6 +95,7 @@ export class ProgressBar implements Required<Omit<IProgressBarOptions, 'current'
   readonly #start = new Date().getTime();
   #status = TaskStatus.Pending;
   #tokens: Map<TemplateToken | string, string> = new Map();
+  #total = Progress.End;
 
   constructor(template?: string, options?: IProgressBarOptions) {
     this.template =
@@ -111,7 +110,7 @@ export class ProgressBar implements Required<Omit<IProgressBarOptions, 'current'
 
     if (typeof options === 'object') {
       if (options.current) this.#current = options.current;
-      if (options.total) this.total = options.total;
+      if (options.total !== undefined) this.total = options.total;
       if (options.width) this.width = options.width;
       if (options.completeChar) this.completeChar = options.completeChar;
       if (options.incompleteChar) this.incompleteChar = options.incompleteChar;
@@ -120,8 +119,35 @@ export class ProgressBar implements Required<Omit<IProgressBarOptions, 'current'
     }
   }
 
+  /**
+   * Total number of ticks to complete. Set to `0` while the total is unknown.
+   *
+   * @throws {RangeError} If the value is not a non-negative finite number or is less than current progress.
+   */
+  get total(): number {
+    return this.#total;
+  }
+
+  set total(value: number) {
+    if (!Number.isFinite(value) || value < Progress.Start) {
+      throw new RangeError(`ProgressBar total must be a non-negative finite number, got ${value}`);
+    }
+
+    if (value < this.#current) {
+      throw new RangeError(`ProgressBar total (${value}) cannot be less than current progress (${this.#current})`);
+    }
+
+    if (this.#status === TaskStatus.Completed && value === this.#current) {
+      throw new RangeError(`ProgressBar total (${value}) must be greater than current progress after completion`);
+    }
+
+    this.#total = value;
+  }
+
   /** Ratio between `current` value and `total` value */
   get ratio(): number {
+    if (this.total === Progress.Start) return ProgressBar.MIN_RATIO;
+
     return Math.min(Math.max(this.#current / this.total, ProgressBar.MIN_RATIO), ProgressBar.MAX_RATIO);
   }
 
@@ -142,7 +168,7 @@ export class ProgressBar implements Required<Omit<IProgressBarOptions, 'current'
 
   /** Progress ETA (estimated time of arrival) */
   get ETA(): number {
-    return this.percent === ProgressBar.MAX_PERCENT
+    return this.total === Progress.Start || this.#current === Progress.Start || this.percent === ProgressBar.MAX_PERCENT
       ? ProgressBar.MIN_PERCENT
       : this.elapsed * (this.total / this.#current - ProgressBar.MAX_RATIO);
   }
@@ -159,7 +185,7 @@ export class ProgressBar implements Required<Omit<IProgressBarOptions, 'current'
 
   /** `true` if progress is complete */
   get isCompleted(): boolean {
-    return this.#current >= this.total || !!this.#end;
+    return (this.total > Progress.Start && this.#current >= this.total) || !!this.#end;
   }
 
   /** Completes progress and marks it as successful */
@@ -228,7 +254,9 @@ export class ProgressBar implements Required<Omit<IProgressBarOptions, 'current'
    * ```
    */
   tick(step?: number, tokens?: IProgressBarToken): ProgressBar {
-    this.#current = Math.min(this.total, this.#current + (step || ProgressBar.TICK));
+    const current = this.#current + (step || ProgressBar.TICK);
+
+    this.#current = this.total === Progress.Start ? current : Math.min(this.total, current);
     this.#tokens = typeof tokens === 'object' ? new Map(Object.entries(tokens)) : new Map();
 
     if (this.isCompleted) this.complete();

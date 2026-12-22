@@ -1,7 +1,9 @@
-import UpdateManager from 'stdout-update';
+import { UpdateManager } from 'stdout-update';
 
 import { Task } from './Task.js';
-import { Theme, ThemeOptions } from './Theme.js';
+import { Theme } from './Theme.js';
+
+import type { ThemeOptions } from './Theme.js';
 
 export enum ExitCode {
   Success = 0,
@@ -121,7 +123,7 @@ export class TaskTree {
       if (this.#silent || this.#noProcessExit) {
         if (code === ExitCode.Error) throw this.getError(error);
       } else {
-        // eslint-disable-next-line no-process-exit
+        // eslint-disable-next-line n/no-process-exit
         process.exit(code);
       }
     } else if (code === ExitCode.Error) {
@@ -152,7 +154,7 @@ export class TaskTree {
    * Pause tree render for external output
    * @param cb - external output callback (runs after hook suspend) and returns count of rows to be erased
    */
-  async pause(cb: () => Promise<number | void>): Promise<void> {
+  async pause(cb: () => Promise<void>): Promise<void> {
     this.#paused = true;
     this.#manager.suspend();
 
@@ -236,5 +238,3 @@ export class TaskTree {
     }
   }
 }
-
-export default TaskTree;

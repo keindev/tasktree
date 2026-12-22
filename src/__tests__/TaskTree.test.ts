@@ -1,10 +1,13 @@
-import { Terminal } from 'stdout-update/lib/Terminal';
+import { Terminal } from 'stdout-update';
 import stripAnsi from 'strip-ansi';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { Task } from '../Task.js';
-import { ITaskTreeOptions, TaskTree } from '../TaskTree.js';
-import { Theme, ThemeOptions } from '../Theme.js';
+import { TaskTree } from '../TaskTree.js';
+import { Theme } from '../Theme.js';
 
+import type { ITaskTreeOptions } from '../TaskTree.js';
+import type { ThemeOptions } from '../Theme.js';
 describe('TaskTree', (): void => {
   const options: ITaskTreeOptions = { silent: true, autoClear: false };
   const themeOptions: ThemeOptions = {
