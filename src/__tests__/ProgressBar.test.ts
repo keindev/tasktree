@@ -1,7 +1,10 @@
 import stripAnsi from 'strip-ansi';
+import { beforeEach, describe, expect, it } from 'vitest';
 
-import { IProgressBarOptions, ProgressBar } from '../ProgressBar.js';
+import { ProgressBar } from '../ProgressBar.js';
 import { Theme } from '../Theme.js';
+
+import type { IProgressBarOptions } from '../ProgressBar.js';
 
 describe('ProgressBar', (): void => {
   const template = ':bar :percent :etas :custom';
@@ -20,7 +23,9 @@ describe('ProgressBar', (): void => {
     expect(bar.start).toBeTruthy();
     expect(bar.end).toBeFalsy();
     expect(bar.rate).toBeFalsy();
-    expect(isFinite(bar.ETA)).toBeFalsy();
+    expect(bar.ETA).toBe(ProgressBar.MIN_PERCENT);
+    expect(stripAnsi(bar.render(theme))).not.toContain('Infinity');
+    expect(stripAnsi(bar.render(theme))).toContain('0.0s');
     expect(bar.isCompleted).toBeFalsy();
 
     bar.tick();

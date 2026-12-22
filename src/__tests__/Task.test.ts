@@ -1,10 +1,13 @@
-import { Terminal } from 'stdout-update/lib/Terminal';
+import { Terminal } from 'stdout-update';
 import stripAnsi from 'strip-ansi';
+import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
-import { IProgressBarOptions } from '../ProgressBar.js';
 import { Task, TaskStatus } from '../Task.js';
 import { TaskTree } from '../TaskTree.js';
-import { Theme, ThemeOptions } from '../Theme.js';
+import { Theme } from '../Theme.js';
+
+import type { IProgressBarOptions } from '../ProgressBar.js';
+import type { ThemeOptions } from '../Theme.js';
 
 describe('Task', (): void => {
   const title = 'task';

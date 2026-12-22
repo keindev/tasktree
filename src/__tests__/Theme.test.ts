@@ -1,5 +1,6 @@
 import figures from 'figures';
 import stripAnsi from 'strip-ansi';
+import { describe, expect, it } from 'vitest';
 
 import { IndicationBadge, IndicationType, Theme } from '../Theme.js';
 

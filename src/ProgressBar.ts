@@ -142,7 +142,7 @@ export class ProgressBar implements Required<Omit<IProgressBarOptions, 'current'
 
   /** Progress ETA (estimated time of arrival) */
   get ETA(): number {
-    return this.percent === ProgressBar.MAX_PERCENT
+    return this.#current === Progress.Start || this.percent === ProgressBar.MAX_PERCENT
       ? ProgressBar.MIN_PERCENT
       : this.elapsed * (this.total / this.#current - ProgressBar.MAX_RATIO);
   }

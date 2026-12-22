@@ -1,14 +1,31 @@
 version: 2
 updates:
-- package-ecosystem: npm
-  directory: "/"
-  schedule:
-    interval: weekly
-    day: friday
-    time: "22:00"
-  open-pull-requests-limit: 10
-  target-branch: dev
-  assignees:
-  - keindev
-  labels:
-  - dependencies
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "friday"
+      time: "22:00"
+    open-pull-requests-limit: 10
+    target-branch: "dev"
+    assignees:
+      - "keindev"
+    labels:
+      - "dependencies"
+    groups:
+      dev-dependencies:
+        dependency-type: "development"
+        update-types:
+          - "minor"
+          - "patch"
+      production-minor-patch:
+        dependency-type: "production"
+        update-types:
+          - "minor"
+          - "patch"
+      production-major:
+        dependency-type: "production"
+        update-types:
+          - "major"
+    cooldown:
+      default-days: 3

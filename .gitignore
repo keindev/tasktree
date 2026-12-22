@@ -1,54 +1,22 @@
-# !ignorefile-merge block-open @tagproject/ts-package-shared-config
-# ---------------------------------------------------------------
-# This block generated automatically
-# @see https://www.npmjs.com/package/ignorefile-merge
-# ---------------------------------------------------------------
-
+# **/tsconfig.*
 *.log
 *.pid
 *.pid.lock
 *.seed
 *.tgz
+#.editorconfig
 .env
-.eslintrc
-.yarn-integrity
-/.eslintcache
-/.eslintignore
-/.husky/
-/jest.config.js
+.env.*
+!.env.example
+.eslintcache
+#.eslint.*
+#.husky
+#.prettierignore
+#.prettierrc
+#.vscode
 coverage
-lib
+dist
 logs
-node_modules/
-pids
-/tsconfig.json
-/src/**/tsconfig.json
-tsconfig.tsbuildinfo
-yarn-debug.log*
-yarn-error.log*
-
-# !ignorefile-merge block-close @tagproject/ts-package-shared-config
-
-# !ignorefile-merge block-open @tagproject/docs-shared-config
-# ---------------------------------------------------------------
-# This block generated automatically
-# @see https://www.npmjs.com/package/ignorefile-merge
-# ---------------------------------------------------------------
-
-# .env
-# node_modules/
-
-# !ignorefile-merge block-close @tagproject/docs-shared-config
-
-# !ignorefile-merge block-open @tagproject/vscode-shared-config
-# ---------------------------------------------------------------
-# This block generated automatically
-# @see https://www.npmjs.com/package/ignorefile-merge
-# ---------------------------------------------------------------
-
-/.editorconfig
-/.prettierignore
-/.prettierrc
-/.vscode/
-
-# !ignorefile-merge block-close @tagproject/vscode-shared-config
+node_modules
+#vite.config.ts
+#vitest.config.ts
