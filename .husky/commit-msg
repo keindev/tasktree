@@ -1,1 +1,0 @@
-npx changelog-guru lint --message $1
