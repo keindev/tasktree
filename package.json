@@ -1,6 +1,6 @@
 {
   "name": "tasktree-cli",
-  "version": "8.4.0",
+  "version": "8.4.1",
   "description": "Simple terminal task tree - helps you keep track of your tasks in a tree structure.",
   "license": "MIT",
   "homepage": "https://github.com/keindev/tasktree#readme",
@@ -23,9 +23,7 @@
   "bugs": "https://github.com/keindev/tasktree/issues",
   "types": "./dist/index.d.ts",
   "type": "module",
-  "exports": {
-    ".": "./dist/index.js"
-  },
+  "exports": "./dist/index.js",
   "repository": {
     "type": "git",
     "url": "https://github.com/keindev/tasktree.git"
@@ -38,14 +36,14 @@
     "build": "run-s build:*",
     "build:ts": "rimraf dist && tsc --extendedDiagnostics",
     "generate": "npx changelog-guru generate --bump",
-    "prepare": "run-s prepare:*",
-    "prepare:config": "exit 0 && shared-config-pkg",
-    "prepare:husky": "husky",
     "lint": "run-s lint:*",
     "lint:code": "rimraf coverage && eslint src --ext .ts",
     "lint:spell": "cspell -c .vscode/cspell.json --no-summary \"**/*.{js,ts,tsx,md,yml,json}\"",
-    "test": "vitest run",
-    "release": "run-s prepare lint test build generate"
+    "prepare": "run-s prepare:*",
+    "prepare:config": "shared-config-pkg",
+    "prepare:husky": "husky",
+    "release": "run-s prepare lint test build generate",
+    "test": "vitest run"
   },
   "dependencies": {
     "chalk-template": "^1.1.3",
